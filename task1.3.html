@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const medicines = {
+            Агалгін: new Date("2026-05-01"),
+            Ношпа: new Date("2025-07-02"),
+            Альфахолін: new Date("2025-12-21"),
+            Аспірин: new Date("2026-08-15"),
+            Аспаркам: new Date("2024-04-18"),
+        };
+
+        console.log(medicines)
+
+        let medKeys = Object.keys(medicines);
+        let filteredMedicines = medKeys.filter(medKey => {
+            return Number(medicines[medKey]) > Number(new Date());
+        })
+        console.log(filteredMedicines);
+
+        filteredMedicines.sort((a,b) => {
+            return Number(medicines[a]) - Number(medicines[b])
+        })
+        console.log(filteredMedicines);
+    </script>
+</body>
+</html>
